@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GudangKu — Manajemen Stok UMKM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#d9532f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css?v=3.4">
+</head>
+<body>
+  <!-- =========================================================
+       01 — HALAMAN LOGIN (SPLIT-SCREEN EDITORIAL)
+       ========================================================= -->
+  <section id="login-screen" class="login-screen" aria-label="Halaman masuk GudangKu">
+    <!-- Panel Kiri: Ilustrasi Geometris Gudang (SVG Murni) -->
+    <div class="login-visual" aria-hidden="true">
+      <div class="login-visual-top">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <span class="visual-brand-name">GudangKu</span>
+      </div>
+
+      <svg class="bauhaus-art" viewBox="0 0 360 320" fill="none">
+        <rect x="0" y="0" width="360" height="320" fill="#D9532F"/>
+        <!-- Blok geometris Bauhaus -->
+        <path d="M220 0H360V140L220 0Z" fill="#2F6B4F"/>
+        <circle cx="290" cy="240" r="85" fill="#2F6B4F"/>
+        <path d="M0 180C0 110 56 54 126 54C196 54 252 110 252 180V260H0V180Z" fill="#235740"/>
+        <!-- Siluet Gudang & Kotak Stok -->
+        <path d="M72 152L152 104L232 152V256H72V152Z" fill="#E3A33A"/>
+        <path d="M98 168H206V256H98V168Z" fill="#235740"/>
+        <rect x="112" y="210" width="34" height="46" rx="4" fill="#F2C265"/>
+        <rect x="150" y="196" width="42" height="60" rx="4" fill="#E3A33A"/>
+        <rect x="122" y="182" width="30" height="28" rx="4" fill="#F6F2EB"/>
+        <!-- Aksen melengkung krem -->
+        <path d="M0 256H252V320H0V256Z" fill="#D9532F"/>
+        <circle cx="268" cy="152" r="46" fill="#F6F2EB"/>
+        <path d="M268 106A46 46 0 0 1 314 152H268V106Z" fill="#1E1E1C"/>
+      </svg>
+
+      <div class="login-visual-footer">
+        <h2>GudangKu</h2>
+        <p>Manajemen Stok UMKM yang hangat, cepat, dan terukur.</p>
+      </div>
+    </div>
+
+    <!-- Panel Kanan: Form Login Terbuka Tanpa Kotak Kaku -->
+    <div class="login-panel">
+      <div class="login-inner">
+        <div class="login-heading">
+          <h1>Masuk ke GudangKu</h1>
+          <p>Kelola stok barang dan pantau peringatan restock secara real-time.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+          <button type="button" id="tab-login" class="auth-tab-btn active" role="tab" aria-selected="true">
+            Masuk
+          </button>
+          <button type="button" id="tab-register" class="auth-tab-btn" role="tab" aria-selected="false">
+            Daftar Akun
+          </button>
+        </div>
+
+        <form id="form-login" class="login-form">
+          <div class="field-underline">
+            <label for="login-username">Username</label>
+            <div class="underline-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+              <input
+                type="text"
+                id="login-username"
+                placeholder="Masukkan username"
+                autocomplete="username"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="field-underline">
+            <label for="login-password">Password</label>
+            <div class="underline-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              <input
+                type="password"
+                id="login-password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                type="button"
+                id="btn-toggle-pass"
+                class="icon-toggle-btn"
+                aria-label="Tampilkan atau sembunyikan password"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="pesan-login" class="form-feedback error" aria-live="polite"></p>
+
+          <button type="submit" id="btn-login-submit" class="btn btn-dark btn-pill btn-full">
+            Masuk ke Dashboard &rarr;
+          </button>
+        </form>
+
+        <form id="form-register" class="login-form hidden">
+          <div class="field-underline">
+            <label for="reg-nama">Nama Lengkap</label>
+            <input type="text" id="reg-nama" placeholder="Contoh: Budi Santoso" required>
+          </div>
+
+          <div class="field-underline">
+            <label for="reg-usaha">Nama Usaha / Gudang</label>
+            <input type="text" id="reg-usaha" placeholder="Contoh: Toko Sembako Budi">
+          </div>
+
+          <div class="field-underline">
+            <label for="reg-username">Username</label>
+            <input
+              type="text"
+              id="reg-username"
+              placeholder="Min. 3 karakter (huruf, angka, _ atau -)"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="field-underline">
+            <label for="reg-password">Password (minimal 6 karakter)</label>
+            <input
+              type="password"
+              id="reg-password"
+              placeholder="Buat password baru"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+          </div>
+
+          <p id="pesan-register" class="form-feedback error" aria-live="polite"></p>
+
+          <button type="submit" id="btn-register-submit" class="btn btn-terracotta btn-pill btn-full">
+            Buat Akun &amp; Masuk &rarr;
+          </button>
+        </form>
+
+        <div id="demo-accounts-section" class="demo-accounts">
+          <p class="demo-title">Akun Demo Cepat (klik untuk langsung masuk)</p>
+          <div id="demo-accounts-list" class="demo-list">
+            <button type="button" class="demo-chip" data-demo-user="nadia">
+              <span class="avatar-initials avatar-forest">NK</span>
+              <span class="demo-info">
+                <strong>Nadia Kusuma Putri</strong>
+                <span>@nadia &middot; Kedai &amp; Bakery Nadia</span>
+              </span>
+              <span class="demo-badge">Masuk &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APLIKASI UTAMA (#app-layout) — FLOATING PILL RAIL + OPEN CANVAS
+       ========================================================= -->
+  <div id="app-layout" class="app-layout hidden">
+    <!-- Backdrop Mobile Drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Floating Pill Rail (Kiri) -->
+    <aside id="sidebar" class="sidebar-rail" aria-label="Navigasi utama">
+      <div class="rail-pill">
+        <button type="button" id="btn-close-sidebar" class="mobile-only rail-close" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <nav class="rail-nav" aria-label="Menu utama">
+          <a href="#dashboard" class="nav-link active" data-menu="dashboard" title="Dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
+            <span class="nav-label">Dashboard</span>
+          </a>
+
+          <a href="#inventaris" class="nav-link" data-menu="inventaris" title="Inventaris">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 2.5L3.5 7.25V16.75L12 21.5L20.5 16.75V7.25L12 2.5Z"/>
+              <path d="M3.5 7.25L12 12L20.5 7.25M12 12V21.5"/>
+            </svg>
+            <span class="nav-label">Inventaris</span>
+            <span id="nav-badge-menipis" class="nav-badge hidden">0</span>
+          </a>
+
+          <a href="#laporan" class="nav-link" data-menu="laporan" title="Laporan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M18 20V10M12 20V4M6 20v-6"/>
+            </svg>
+            <span class="nav-label">Laporan</span>
+          </a>
+
+          <a href="#riwayat" class="nav-link" data-menu="riwayat" title="Riwayat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <span class="nav-label">Riwayat</span>
+          </a>
+
+          <a href="#pengaturan" class="nav-link" data-menu="pengaturan" title="Pengaturan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+            </svg>
+            <span class="nav-label">Pengaturan</span>
+          </a>
+        </nav>
+
+        <div class="rail-divider"></div>
+
+        <!-- Status Koneksi & Logout di Bawah Rail -->
+        <div class="rail-bottom">
+          <div id="api-status-pill" class="rail-status status-checking" title="Memeriksa koneksi Backend API">
+            <span class="conn-dot"></span>
+            <span id="api-status-label" class="nav-label">API...</span>
+            <span id="api-status-meta" class="hidden"></span>
+          </div>
+
+          <button type="button" id="btn-logout" class="rail-logout" title="Keluar Akun">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span class="nav-label">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama (Terbuka, Editorial) -->
+    <div class="content-area">
+      <!-- Topbar Editorial dengan Garis Bawah Tipis -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-open-sidebar" class="mobile-only icon-circle-btn" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
+
+          <div class="brand-inline">
+            <span class="brand-dot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"/>
+              </svg>
+            </span>
+            <span class="breadcrumb-root">GudangKu</span>
+            <span class="breadcrumb-sep">/</span>
+            <strong id="topbar-title">Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="topbar-date" class="topbar-date"></span>
+          <div class="topbar-user">
+            <div class="topbar-user-text">
+              <strong id="topbar-name">Nadia Kusuma Putri</strong>
+              <span id="sidebar-usaha">Kedai &amp; Bakery Nadia</span>
+              <span id="sidebar-nama" class="hidden"></span>
+            </div>
+            <span id="topbar-avatar" class="avatar-initials avatar-circle avatar-forest">NK</span>
+            <span id="sidebar-avatar" class="hidden"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Banner Mode Offline Read-Only -->
+      <div id="offline-banner" class="offline-banner hidden" role="status">
+        <span>
+          <strong>Mode Offline (Baca-Saja):</strong> Backend tidak terjangkau. Menampilkan snapshot data terakhir
+          <span id="offline-banner-time"></span>.
+        </span>
+        <button type="button" id="btn-reconnect" class="btn btn-outline-pill">Coba Hubungkan Ulang</button>
+      </div>
+
+      <main class="main-content">
+        <!-- =====================================================
+             02 — HALAMAN DASHBOARD (TANPA KOTAK, GARIS EDITORIAL)
+             ===================================================== -->
+        <section id="page-dashboard" class="page-view">
+          <!-- Baris KPI Editorial dengan Garis Pemisah Vertikal & Arc Gauge -->
+          <div class="kpi-strip">
+            <div class="kpi-col kpi-clickable" data-kpi-filter="" role="button" tabindex="0">
+              <div class="kpi-num-row">
+                <strong id="kpi-total" class="kpi-big tabular">0</strong>
+                <span class="kpi-tag">SKU</span>
+              </div>
+              <div class="kpi-meta-row">
+                <span id="kpi-total-sub" class="kpi-caption">0 total unit</span>
+                <svg class="arc-gauge arc-dark" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                  <path d="M4 22 A18 18 0 0 1 40 22" stroke="#E2D9CC" stroke-width="5" stroke-linecap="round"/>
+                  <path id="kpi-arc-total" d="M4 22 A18 18 0 0 1 40 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="56" stroke-dashoffset="56"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-col kpi-clickable" data-kpi-filter="aman" role="button" tabindex="0">
+              <div class="kpi-num-row">
+                <strong id="kpi-aman" class="kpi-big tabular">0</strong>
+                <span class="kpi-tag text-forest">Aman</span>
+              </div>
+              <div class="kpi-meta-row">
+                <span id="kpi-aman-pct" class="kpi-caption">0%</span>
+                <span id="kpi-aman-sub" class="hidden"></span>
+                <svg class="arc-gauge arc-forest" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                  <path d="M4 22 A18 18 0 0 1 40 22" stroke="#E2D9CC" stroke-width="5" stroke-linecap="round"/>
+                  <path id="kpi-arc-aman" d="M4 22 A18 18 0 0 1 40 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="56" stroke-dashoffset="56"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-col kpi-clickable" data-kpi-filter="sedang" role="button" tabindex="0">
+              <div class="kpi-num-row">
+                <strong id="kpi-sedang" class="kpi-big tabular">0</strong>
+                <span class="kpi-tag text-ochre">Sedang</span>
+              </div>
+              <div class="kpi-meta-row">
+                <span id="kpi-sedang-pct" class="kpi-caption">0%</span>
+                <span id="kpi-sedang-sub" class="hidden"></span>
+                <svg class="arc-gauge arc-ochre" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                  <path d="M4 22 A18 18 0 0 1 40 22" stroke="#E2D9CC" stroke-width="5" stroke-linecap="round"/>
+                  <path id="kpi-arc-sedang" d="M4 22 A18 18 0 0 1 40 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="56" stroke-dashoffset="56"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-col kpi-clickable" data-kpi-filter="menipis" role="button" tabindex="0">
+              <div class="kpi-num-row">
+                <strong id="kpi-menipis" class="kpi-big tabular text-terracotta">0</strong>
+                <span class="kpi-tag text-terracotta">Kritis</span>
+              </div>
+              <div class="kpi-meta-row">
+                <span id="kpi-menipis-pct" class="kpi-caption">0%</span>
+                <span id="kpi-menipis-sub" class="hidden"></span>
+                <svg class="arc-gauge arc-terracotta" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+                  <path d="M4 22 A18 18 0 0 1 40 22" stroke="#E2D9CC" stroke-width="5" stroke-linecap="round"/>
+                  <path id="kpi-arc-menipis" d="M4 22 A18 18 0 0 1 40 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="56" stroke-dashoffset="56"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split Editorial 2 Kolom (Dipisah Garis Vertikal Tipis) -->
+          <div class="editorial-split">
+            <!-- Kiri: Form Tambah Barang Baru -->
+            <div class="split-col split-left">
+              <div class="section-head">
+                <h2>Tambah Barang Baru</h2>
+                <p>Input barang baru atau gabungkan otomatis jika nama &amp; satuan sama.</p>
+              </div>
+
+              <form id="form-barang" class="editorial-form">
+                <div class="field-underline">
+                  <label for="nama-barang">Nama Barang</label>
+                  <input
+                    type="text"
+                    id="nama-barang"
+                    name="nama"
+                    placeholder="Contoh: Tepung Terigu 1kg"
+                    required
+                  >
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-underline">
+                    <label for="kategori">Kategori</label>
+                    <select id="kategori" name="kategori">
+                      <option value="Bahan Baku">Bahan Baku</option>
+                      <option value="Produk Jadi">Produk Jadi</option>
+                      <option value="Kemasan">Kemasan</option>
+                    </select>
+                  </div>
+
+                  <div class="field-underline">
+                    <label for="jumlah-stok">Jumlah Stok Awal</label>
+                    <input
+                      type="number"
+                      id="jumlah-stok"
+                      name="stok"
+                      min="1"
+                      value="1"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="field-underline">
+                  <label for="harga-barang">Harga Satuan (Rp, opsional)</label>
+                  <input
+                    type="number"
+                    id="harga-barang"
+                    name="harga"
+                    min="0"
+                    value="0"
+                    placeholder="Contoh: 15000"
+                  >
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-underline">
+                    <label for="expired-barang">Tanggal Kedaluwarsa (opsional)</label>
+                    <input
+                      type="date"
+                      id="expired-barang"
+                      name="expiredDate"
+                    >
+                  </div>
+
+                  <div class="field-underline">
+                    <label for="supplier-barang">Supplier (opsional)</label>
+                    <input
+                      type="text"
+                      id="supplier-barang"
+                      name="supplier"
+                      placeholder="Contoh: CV Sumber Makmur"
+                    >
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">Satuan</span>
+                  <div id="satuan-radio-group" class="pill-radio-group" role="radiogroup" aria-label="Pilih satuan">
+                    <label class="pill-radio">
+                      <input type="radio" name="satuan" value="Pcs" checked>
+                      <span>Pcs</span>
+                    </label>
+                    <label class="pill-radio">
+                      <input type="radio" name="satuan" value="Kg">
+                      <span>Kg</span>
+                    </label>
+                    <label class="pill-radio">
+                      <input type="radio" name="satuan" value="Dus">
+                      <span>Dus</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="toggle-inline">
+                  <label class="switch">
+                    <input type="checkbox" id="prioritas" name="prioritas">
+                    <span class="switch-slider"></span>
+                  </label>
+                  <span>Barang Prioritas / Fast-Moving</span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-terracotta btn-pill">+ Tambah Barang</button>
+                  <button type="button" id="btn-lihat-inventaris" class="btn btn-outline-pill">
+                    Lihat Daftar Inventaris &rarr;
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Kanan: Perlu Restock Segera + Aktivitas Terakhir -->
+            <div class="split-col split-right">
+              <div class="side-block">
+                <div class="section-head section-head-row">
+                  <h2>Perlu Restock Segera</h2>
+                  <button type="button" id="btn-dash-all-menipis" class="link-btn">Lihat Semua &rarr;</button>
+                </div>
+                <div id="dash-restock-list" class="pill-list">
+                  <p class="empty-note">Memuat data...</p>
+                </div>
+              </div>
+
+              <div class="side-divider"></div>
+
+              <div class="side-block">
+                <div class="section-head section-head-row">
+                  <h2>Aktivitas Terakhir</h2>
+                  <button type="button" id="btn-dash-all-riwayat" class="link-btn">Semua Log &rarr;</button>
+                </div>
+                <div id="dash-riwayat-list" class="mini-timeline">
+                  <p class="empty-note">Belum ada aktivitas stok.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             03 — HALAMAN INVENTARIS (TERBUKA, PILL FILTERS)
+             ===================================================== -->
+        <section id="page-inventaris" class="page-view hidden">
+          <div class="page-head-row">
+            <div>
+              <h1>Daftar Inventaris</h1>
+              <p>Cari, saring, urutkan, dan sesuaikan stok gudang secara langsung.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" id="btn-refresh" class="btn btn-outline-pill">Refresh</button>
+              <button type="button" id="btn-impor-csv" class="btn btn-outline-pill">Impor CSV</button>
+              <button type="button" id="btn-ekspor-filtered" class="btn btn-outline-pill">Ekspor CSV</button>
+              <button type="button" id="btn-inv-tambah" class="btn btn-terracotta btn-pill">+ Tambah Barang</button>
+            </div>
+          </div>
+
+          <!-- Toolbar Pencarian + Filter Pill + Legenda -->
+          <div class="toolbar-organic">
+            <div class="toolbar-top">
+              <div class="search-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.3-4.3"/>
+                </svg>
+                <input
+                  type="search"
+                  id="cari-barang"
+                  placeholder="Cari nama barang atau kategori..."
+                  aria-label="Cari barang"
+                >
+              </div>
+
+              <div class="legend-inline" aria-label="Legenda skala stok">
+                <span id="legenda-aman" class="legend-dot-item"><span class="dot dot-forest"></span>Aman (&ge; 10)</span>
+                <span id="legenda-sedang" class="legend-dot-item"><span class="dot dot-ochre"></span>Sedang (5&ndash;9)</span>
+                <span id="legenda-menipis" class="legend-dot-item"><span class="dot dot-terracotta"></span>Menipis (&le; 4)</span>
+              </div>
+            </div>
+
+            <div class="filter-pills">
+              <select id="filter-kategori" class="pill-select" aria-label="Filter kategori">
+                <option value="">Semua Kategori</option>
+                <option value="Bahan Baku">Bahan Baku</option>
+                <option value="Produk Jadi">Produk Jadi</option>
+                <option value="Kemasan">Kemasan</option>
+              </select>
+
+              <select id="filter-satuan" class="pill-select" aria-label="Filter satuan">
+                <option value="">Semua Satuan</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Kg">Kg</option>
+                <option value="Dus">Dus</option>
+              </select>
+
+              <select id="filter-status" class="pill-select" aria-label="Filter status stok">
+                <option value="">Semua Status</option>
+                <option value="aman">Stok Aman</option>
+                <option value="sedang">Stok Sedang</option>
+                <option value="menipis">Stok Menipis</option>
+              </select>
+
+              <select id="sort-inventaris" class="pill-select" aria-label="Urutkan inventaris">
+                <option value="stok-asc">Urut: Stok Tersedikit</option>
+                <option value="stok-desc">Urut: Stok Terbanyak</option>
+                <option value="nama-asc">Urut: Nama A&ndash;Z</option>
+                <option value="fefo-asc">Urut: Kedaluwarsa Terdekat (FEFO)</option>
+                <option value="terbaru">Urut: Terbaru</option>
+              </select>
+
+              <button type="button" id="btn-reset-filter" class="link-btn">Reset Filter</button>
+            </div>
+          </div>
+
+          <!-- Tabel Editorial Terbuka -->
+          <div class="table-wrapper">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>Nama Barang</th>
+                  <th>Kategori</th>
+                  <th>Satuan</th>
+                  <th>Harga Satuan</th>
+                  <th>Stok</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-inventaris">
+                <tr>
+                  <td colspan="7" class="empty-row">Memuat data inventaris...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="info-jumlah" class="pagination-info">Menampilkan 0 barang</span>
+            <div id="pagination-inventaris" class="pagination-controls"></div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             04 — HALAMAN LAPORAN (ARC CHART + SOFT SAND PANEL)
+             ===================================================== -->
+        <section id="page-laporan" class="page-view hidden">
+          <div class="print-only print-header">
+            <h1 id="print-usaha">Kedai &amp; Bakery Nadia</h1>
+            <p>Laporan Ringkasan Inventaris &amp; Analisis Stok &mdash; Operator: <strong id="print-operator">Nadia Kusuma Putri</strong></p>
+            <p>Dicetak pada: <span id="print-tanggal"></span></p>
+          </div>
+
+          <div class="page-head-row">
+            <div>
+              <h1>Laporan &amp; Analisis Stok</h1>
+              <p>Distribusi kesehatan stok, proporsi kategori, dan prioritas restock.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" id="btn-cetak-laporan" class="btn btn-outline-pill">
+                Cetak Laporan
+              </button>
+              <button type="button" id="btn-ekspor-laporan" class="btn btn-dark btn-pill">
+                Unduh Laporan CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Baris Statistik Editorial -->
+          <div class="stats-strip">
+            <div class="stat-col">
+              <strong id="lap-total-sku" class="stat-big tabular">0</strong>
+              <span>Total SKU</span>
+            </div>
+            <div class="stat-col">
+              <strong id="lap-total-unit" class="stat-big tabular">0</strong>
+              <span>Total Unit</span>
+            </div>
+            <div class="stat-col">
+              <strong id="lap-pct-aman" class="stat-big tabular text-forest">0%</strong>
+              <span>Aman</span>
+            </div>
+            <div class="stat-col">
+              <strong id="lap-pct-sedang" class="stat-big tabular text-ochre">0%</strong>
+              <span>Sedang</span>
+            </div>
+            <div class="stat-col">
+              <strong id="lap-pct-menipis" class="stat-big tabular text-terracotta">0%</strong>
+              <span>Menipis</span>
+            </div>
+            <div class="stat-col">
+              <strong id="lap-prioritas" class="stat-big tabular">0</strong>
+              <span>Prioritas</span>
+            </div>
+          </div>
+
+          <!-- Ringkasan Finansial Aset & Estimasi Restock -->
+          <div class="asset-strip">
+            <div class="asset-col">
+              <span class="asset-label">Total Nilai Aset Gudang</span>
+              <strong id="lap-total-aset" class="asset-big tabular text-forest">Rp 0</strong>
+              <span class="asset-sub">Akumulasi (stok &times; harga satuan) seluruh SKU</span>
+            </div>
+            <div class="asset-col">
+              <span class="asset-label">Estimasi Biaya Restock</span>
+              <strong id="lap-estimasi-restock" class="asset-big tabular text-terracotta">Rp 0</strong>
+              <span id="lap-restock-note" class="asset-sub">Biaya mencapai batas aman untuk barang di bawah batas</span>
+            </div>
+          </div>
+
+          <div class="laporan-split">
+            <!-- Kiri: Multi-Ring Radial Arc + Progress Bars Kategori -->
+            <div class="laporan-left">
+              <div class="radial-wrap">
+                <svg id="lap-radial-svg" class="radial-chart" viewBox="0 0 240 135" fill="none" aria-label="Grafik proporsi kategori">
+                  <!-- Jalur latar belakang -->
+                  <path d="M22 120 A98 98 0 0 1 218 120" stroke="#E5DDD1" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M48 120 A72 72 0 0 1 192 120" stroke="#E5DDD1" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M74 120 A46 46 0 0 1 166 120" stroke="#E5DDD1" stroke-width="14" stroke-linecap="round"/>
+                  <!-- Jalur isi dinamis -->
+                  <path id="arc-bahan-baku" d="M22 120 A98 98 0 0 1 218 120" stroke="#2F6B4F" stroke-width="18" stroke-linecap="round" stroke-dasharray="308" stroke-dashoffset="308"/>
+                  <path id="arc-produk-jadi" d="M48 120 A72 72 0 0 1 192 120" stroke="#D9532F" stroke-width="16" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/>
+                  <path id="arc-kemasan" d="M74 120 A46 46 0 0 1 166 120" stroke="#D8942E" stroke-width="14" stroke-linecap="round" stroke-dasharray="145" stroke-dashoffset="145"/>
+                </svg>
+              </div>
+
+              <div id="lap-kategori-bars" class="category-bars"></div>
+            </div>
+
+            <!-- Kanan: Panel Organik Lembut untuk Perlu Segera Restock -->
+            <div class="soft-sand-panel">
+              <div class="section-head">
+                <h2>Perlu Segera Restock</h2>
+                <p>Klik Restock untuk menambah jumlah stok secara massal.</p>
+              </div>
+              <div id="lap-restock-list" class="pill-list">
+                <p class="empty-note">Semua stok dalam kondisi aman.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             05 — HALAMAN RIWAYAT (EDITORIAL VERTICAL TIMELINE)
+             ===================================================== -->
+        <section id="page-riwayat" class="page-view hidden">
+          <div class="page-head-row">
+            <div>
+              <h1>Riwayat Aktivitas Stok</h1>
+              <p>Jejak kronologis setiap penambahan, pemakaian, perubahan, dan penghapusan barang.</p>
+            </div>
+            <div class="head-actions">
+              <select id="filter-riwayat" class="pill-select" aria-label="Filter aktivitas">
+                <option value="">Semua Aktivitas</option>
+                <option value="Masuk">Stok Masuk</option>
+                <option value="Keluar">Stok Keluar</option>
+                <option value="Edit">Edit Barang</option>
+                <option value="Hapus">Hapus Barang</option>
+              </select>
+              <button type="button" id="btn-hapus-riwayat" class="btn btn-outline-danger-pill">
+                Bersihkan Riwayat
+              </button>
+            </div>
+          </div>
+
+          <div id="timeline-riwayat" class="editorial-timeline">
+            <p class="empty-note">Belum ada aktivitas stok tercatat.</p>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="info-riwayat" class="pagination-info">Menampilkan 0 aktivitas</span>
+            <div id="pagination-riwayat" class="pagination-controls"></div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             06 — HALAMAN PENGATURAN (TERBUKA & BERSIH)
+             ===================================================== -->
+        <section id="page-pengaturan" class="page-view hidden">
+          <div class="page-head-row">
+            <div>
+              <h1>Pengaturan Aplikasi</h1>
+              <p>Sesuaikan profil akun, uji koneksi Backend API, dan atur skala batas stok.</p>
+            </div>
+          </div>
+
+          <form id="form-pengaturan" class="settings-editorial">
+            <!-- Bagian 1: Profil Pengguna -->
+            <div class="settings-section">
+              <div class="profile-hero">
+                <span id="set-avatar" class="avatar-initials avatar-xl avatar-circle avatar-forest">NK</span>
+                <div>
+                  <h2 id="set-preview-nama">Nadia Kusuma Putri</h2>
+                  <p id="set-preview-usaha" class="text-muted">Kedai &amp; Bakery Nadia</p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-underline">
+                  <label for="set-nama-pengguna">Nama Pengguna</label>
+                  <input type="text" id="set-nama-pengguna" required>
+                </div>
+                <div class="field-underline">
+                  <label for="set-nama-usaha">Nama Usaha / Gudang</label>
+                  <input type="text" id="set-nama-usaha" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 2: Koneksi Backend API -->
+            <div class="settings-section">
+              <h3>Koneksi API Backend</h3>
+              <div class="api-editorial-row">
+                <div class="api-pill-box">
+                  <span id="ping-result">
+                    <span class="legend-dot-item"><span class="dot dot-forest"></span>Siap diuji</span>
+                  </span>
+                  <input type="text" id="set-api-url" class="api-url-inline" readonly aria-label="Endpoint API">
+                </div>
+                <button type="button" id="btn-ping-api" class="btn btn-dark btn-pill">
+                  Test Koneksi
+                </button>
+              </div>
+            </div>
+
+            <!-- Bagian 3: Ambang Batas Stok -->
+            <div class="settings-section">
+              <h3>Ambang Batas Stok</h3>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="set-batas-menipis">Batas Stok Menipis (Merah jika &lt; <strong id="val-menipis">5</strong>)</label>
+                  <input type="number" id="set-batas-menipis" class="pill-num" min="1" max="100" value="5" required>
+                </div>
+                <input type="range" id="range-batas-menipis" class="range-terracotta" min="1" max="30" value="5">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="set-batas-aman">Batas Stok Aman (Hijau jika &ge; <strong id="val-aman">10</strong>)</label>
+                  <input type="number" id="set-batas-aman" class="pill-num" min="2" max="200" value="10" required>
+                </div>
+                <input type="range" id="range-batas-aman" class="range-forest" min="2" max="50" value="10">
+              </div>
+
+              <div class="threshold-preview">
+                <span class="preview-label">Skala Aktif:</span>
+                <span id="prev-menipis" class="legend-dot-item"><span class="dot dot-terracotta"></span>Menipis: &le; 4</span>
+                <span id="prev-sedang" class="legend-dot-item"><span class="dot dot-ochre"></span>Sedang: 5&ndash;9</span>
+                <span id="prev-aman" class="legend-dot-item"><span class="dot dot-forest"></span>Aman: &ge; 10</span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-terracotta btn-pill">Simpan Pengaturan</button>
+                <button type="button" id="btn-reset-pengaturan" class="link-btn">Reset Default</button>
+              </div>
+            </div>
+
+            <!-- Bagian 4: Kategori & Satuan Kustom -->
+            <div class="settings-section">
+              <h3>Kategori &amp; Satuan Kustom</h3>
+              <p class="text-muted" style="margin-bottom: 18px;">
+                Daftar ini otomatis dipakai di form Tambah, Edit, Filter Inventaris, dan Impor CSV.
+              </p>
+
+              <div class="custom-list-block">
+                <span class="field-label">Daftar Kategori</span>
+                <div id="custom-kategori-list" class="custom-pill-list"></div>
+                <div class="custom-add-row">
+                  <input type="text" id="input-kategori-baru" class="pill-input" placeholder="Tambah kategori baru...">
+                  <button type="button" id="btn-tambah-kategori" class="btn btn-dark btn-pill">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="custom-list-block">
+                <span class="field-label">Daftar Satuan</span>
+                <div id="custom-satuan-list" class="custom-pill-list"></div>
+                <div class="custom-add-row">
+                  <input type="text" id="input-satuan-baru" class="pill-input" placeholder="Tambah satuan baru...">
+                  <button type="button" id="btn-tambah-satuan" class="btn btn-dark btn-pill">+ Tambah</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- Form Terpisah: Keamanan & Ubah Password -->
+          <form id="form-password" class="settings-editorial">
+            <div class="settings-section">
+              <h3>Keamanan &amp; Ubah Password</h3>
+              <p class="text-muted" style="margin-bottom: 18px;">
+                Password disimpan aman menggunakan PBKDF2-HMAC-SHA256 dengan salt acak per akun.
+              </p>
+
+              <div class="field-underline">
+                <label for="pass-current">Password Saat Ini</label>
+                <input type="password" id="pass-current" autocomplete="current-password" required>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-underline">
+                  <label for="pass-new">Password Baru (min. 6 karakter)</label>
+                  <input type="password" id="pass-new" autocomplete="new-password" minlength="6" required>
+                </div>
+                <div class="field-underline">
+                  <label for="pass-confirm">Konfirmasi Password Baru</label>
+                  <input type="password" id="pass-confirm" autocomplete="new-password" minlength="6" required>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-change-password" class="btn btn-dark btn-pill">
+                  Ubah Password
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 GudangKu &mdash; Manajemen Stok UMKM</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM MODAL: EDIT BARANG & SESUAIKAN STOK MASSAL (BULK)
+       ========================================================= -->
+  <div id="modal-edit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-edit-title">Edit Barang &amp; Sesuaikan Stok</h3>
+          <p>Ubah detail barang atau lakukan penambahan/pengurangan stok massal.</p>
+        </div>
+        <button type="button" id="btn-close-edit" class="icon-circle-btn" aria-label="Tutup modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-edit-barang" class="modal-body">
+        <input type="hidden" id="edit-id">
+
+        <div class="form-row-2">
+          <div class="field-underline">
+            <label for="edit-nama">Nama Barang</label>
+            <input type="text" id="edit-nama" required>
+          </div>
+          <div class="field-underline">
+            <label for="edit-kategori">Kategori</label>
+            <select id="edit-kategori">
+              <option value="Bahan Baku">Bahan Baku</option>
+              <option value="Produk Jadi">Produk Jadi</option>
+              <option value="Kemasan">Kemasan</option>
+            </select>
+          </div>
+          <div class="field-underline">
+            <label for="edit-satuan">Satuan</label>
+            <select id="edit-satuan">
+              <option value="Pcs">Pcs</option>
+              <option value="Kg">Kg</option>
+              <option value="Dus">Dus</option>
+            </select>
+          </div>
+          <div class="field-underline">
+            <label for="edit-harga">Harga Satuan (Rp)</label>
+            <input type="number" id="edit-harga" min="0" value="0">
+          </div>
+          <div class="field-underline">
+            <label>Stok Saat Ini</label>
+            <div id="edit-stok-sekarang" class="stok-current-val tabular">0 Pcs</div>
+          </div>
+          <div class="field-underline">
+            <label for="edit-expired">Tanggal Kedaluwarsa (opsional)</label>
+            <input type="date" id="edit-expired">
+          </div>
+          <div class="field-underline">
+            <label for="edit-supplier">Supplier (opsional)</label>
+            <input type="text" id="edit-supplier" placeholder="Contoh: CV Sumber Makmur">
+          </div>
+        </div>
+
+        <p id="edit-error-msg" class="form-feedback error" aria-live="polite"></p>
+
+        <div class="bulk-organic">
+          <span class="field-label">Penyesuaian Stok Massal (Opsional)</span>
+          <div class="bulk-row">
+            <select id="edit-mode-stok" class="pill-select" aria-label="Mode penyesuaian stok">
+              <option value="tetap">Tidak ubah stok</option>
+              <option value="tambah">Tambah stok (+)</option>
+              <option value="kurang">Kurangi stok (-)</option>
+              <option value="set">Atur stok langsung (=)</option>
+            </select>
+            <input
+              type="number"
+              id="edit-nilai-stok"
+              class="pill-input"
+              min="0"
+              value="0"
+              placeholder="Jumlah"
+              disabled
+            >
+          </div>
+          <div class="field-underline">
+            <label for="edit-keterangan">Keterangan (untuk Riwayat)</label>
+            <input type="text" id="edit-keterangan" placeholder="Misal: Restock supplier atau pemakaian produksi">
+          </div>
+        </div>
+
+        <div class="toggle-inline">
+          <label class="switch">
+            <input type="checkbox" id="edit-prioritas">
+            <span class="switch-slider"></span>
+          </label>
+          <span>Barang Prioritas / Fast-Moving</span>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-edit" class="btn btn-outline-pill">Batal</button>
+          <button type="submit" class="btn btn-terracotta btn-pill">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM MODAL: KONFIRMASI
+       ========================================================= -->
+  <div id="modal-confirm" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <h3 id="modal-confirm-title">Konfirmasi</h3>
+        <button type="button" id="btn-close-confirm" class="icon-circle-btn" aria-label="Tutup dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-confirm-message" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn btn-outline-pill">Batal</button>
+        <button type="button" id="btn-confirm-ok" class="btn btn-terracotta btn-pill">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM MODAL: IMPOR CSV
+       ========================================================= -->
+  <div id="modal-import" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-import-title">Impor Barang dari CSV</h3>
+          <p>Unggah file .csv dengan header: nama, kategori, stok, satuan, harga, prioritas, expiredDate, supplier.</p>
+        </div>
+        <button type="button" id="btn-close-import" class="icon-circle-btn" aria-label="Tutup modal impor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="import-toolbar">
+          <input type="file" id="import-file-input" class="import-file-input" accept=".csv,text/csv">
+          <button type="button" id="btn-download-template" class="btn btn-outline-pill">
+            Unduh Template CSV
+          </button>
+        </div>
+
+        <p id="import-summary" class="import-summary text-muted">
+          Pilih file CSV untuk melihat pratinjau validasi sebelum diimpor.
+        </p>
+
+        <div class="import-preview-wrap">
+          <table class="editorial-table import-preview-table">
+            <thead>
+              <tr>
+                <th>Baris</th>
+                <th>Status</th>
+                <th>Nama &amp; Detail</th>
+                <th>Stok / Satuan</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="import-preview-tbody">
+              <tr>
+                <td colspan="5" class="empty-row">Belum ada file dipilih.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-import" class="btn btn-outline-pill">Batal</button>
+        <button type="button" id="btn-confirm-import" class="btn btn-terracotta btn-pill" disabled>
+          Konfirmasi Impor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js?v=3.4"></script>
+</body>
+</html>

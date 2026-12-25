@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "nama": "Biji Kopi Robusta Lampung",
+    "kategori": "Bahan Baku",
+    "satuan": "Kg",
+    "stok": 14,
+    "harga": 118000,
+    "expiredDate": "2027-06-30",
+    "supplier": "PT Roastery Nusantara",
+    "prioritas": true
+  },
+  {
+    "id": 2,
+    "nama": "Susu UHT Full Cream 1L",
+    "kategori": "Bahan Baku",
+    "satuan": "Dus",
+    "stok": 3,
+    "harga": 216000,
+    "expiredDate": "2026-12-18",
+    "supplier": "CV Dairy Fresh Indonesia",
+    "prioritas": true
+  },
+  {
+    "id": 3,
+    "nama": "Sirup Karamel",
+    "kategori": "Bahan Baku",
+    "satuan": "Pcs",
+    "stok": 6,
+    "harga": 85000,
+    "expiredDate": "2027-09-15",
+    "supplier": "CV Sirup Manis Lestari",
+    "prioritas": false
+  },
+  {
+    "id": 4,
+    "nama": "Bubuk Matcha Uji",
+    "kategori": "Bahan Baku",
+    "satuan": "Kg",
+    "stok": 2,
+    "harga": 290000,
+    "expiredDate": "2027-04-20",
+    "supplier": "PT Import Pangan Asia",
+    "prioritas": true
+  },
+  {
+    "id": 5,
+    "nama": "Tepung Almond",
+    "kategori": "Bahan Baku",
+    "satuan": "Kg",
+    "stok": 9,
+    "harga": 165000,
+    "expiredDate": "2027-05-12",
+    "supplier": "Toko Bahan Kue Sentosa",
+    "prioritas": false
+  },
+  {
+    "id": 6,
+    "nama": "Butter Unsalted",
+    "kategori": "Bahan Baku",
+    "satuan": "Kg",
+    "stok": 12,
+    "harga": 132000,
+    "expiredDate": "2027-02-18",
+    "supplier": "CV Dairy Fresh Indonesia",
+    "prioritas": true
+  },
+  {
+    "id": 7,
+    "nama": "Croissant Butter Original",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 18,
+    "harga": 22000,
+    "expiredDate": "2026-12-22",
+    "supplier": "Dapur Bakery Nadia",
+    "prioritas": true
+  },
+  {
+    "id": 8,
+    "nama": "Cinnamon Roll Glaze",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 4,
+    "harga": 26000,
+    "expiredDate": "2026-12-21",
+    "supplier": "Dapur Bakery Nadia",
+    "prioritas": true
+  },
+  {
+    "id": 9,
+    "nama": "Es Kopi Susu Botol 500ml",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 22,
+    "harga": 38000,
+    "expiredDate": "2026-12-24",
+    "supplier": "Bar Kopi Nadia",
+    "prioritas": true
+  },
+  {
+    "id": 10,
+    "nama": "Matcha Latte Botol 250ml",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 7,
+    "harga": 28000,
+    "expiredDate": "2026-12-25",
+    "supplier": "Bar Kopi Nadia",
+    "prioritas": false
+  },
+  {
+    "id": 11,
+    "nama": "Cookies Choco Chip Jar",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 11,
+    "harga": 55000,
+    "expiredDate": "2027-01-30",
+    "supplier": "Dapur Bakery Nadia",
+    "prioritas": false
+  },
+  {
+    "id": 12,
+    "nama": "Cup Plastik 16oz + Tutup",
+    "kategori": "Kemasan",
+    "satuan": "Pcs",
+    "stok": 40,
+    "harga": 750,
+    "expiredDate": "",
+    "supplier": "PT Plastik Jaya Abadi",
+    "prioritas": true
+  },
+  {
+    "id": 13,
+    "nama": "Box Kue Kraft 20x20",
+    "kategori": "Kemasan",
+    "satuan": "Pcs",
+    "stok": 3,
+    "harga": 4200,
+    "expiredDate": "",
+    "supplier": "CV Kemasan Prima",
+    "prioritas": true
+  },
+  {
+    "id": 14,
+    "nama": "Sedotan Kertas Ramah Lingkungan",
+    "kategori": "Kemasan",
+    "satuan": "Dus",
+    "stok": 8,
+    "harga": 68000,
+    "expiredDate": "",
+    "supplier": "CV Kemasan Prima",
+    "prioritas": false
+  },
+  {
+    "id": 15,
+    "nama": "Cup Sealer Roll Motif",
+    "kategori": "Kemasan",
+    "satuan": "Pcs",
+    "stok": 1,
+    "harga": 92000,
+    "expiredDate": "",
+    "supplier": "PT Plastik Jaya Abadi",
+    "prioritas": true
+  },
+  {
+    "id": 16,
+    "nama": "Kantong Takeaway 2 Cup",
+    "kategori": "Kemasan",
+    "satuan": "Pcs",
+    "stok": 25,
+    "harga": 1100,
+    "expiredDate": "",
+    "supplier": "CV Kemasan Prima",
+    "prioritas": false
+  },
+  {
+    "id": 17,
+    "nama": "Whipping Cream Cair 1L",
+    "kategori": "Bahan Baku",
+    "satuan": "Pcs",
+    "stok": 4,
+    "harga": 64000,
+    "expiredDate": "2026-12-26",
+    "supplier": "CV Dairy Fresh Indonesia",
+    "prioritas": true
+  },
+  {
+    "id": 18,
+    "nama": "Croissant Almond Cokelat",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 6,
+    "harga": 31000,
+    "expiredDate": "2026-12-28",
+    "supplier": "Dapur Bakery Nadia",
+    "prioritas": true
+  },
+  {
+    "id": 19,
+    "nama": "Cold Brew Coffee 250ml",
+    "kategori": "Produk Jadi",
+    "satuan": "Pcs",
+    "stok": 15,
+    "harga": 32000,
+    "expiredDate": "2027-01-20",
+    "supplier": "Bar Kopi Nadia",
+    "prioritas": false
+  },
+  {
+    "id": 20,
+    "nama": "Stiker Segel Cup Bakery",
+    "kategori": "Kemasan",
+    "satuan": "Pcs",
+    "stok": 50,
+    "harga": 350,
+    "expiredDate": "",
+    "supplier": "Percetakan Sinar Grafika",
+    "prioritas": false
+  }
+]
