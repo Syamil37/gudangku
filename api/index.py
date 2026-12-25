@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse
+import base64
 import hashlib
 import hmac
 import json
@@ -9,6 +10,7 @@ import re
 import secrets
 import sqlite3
 import threading
+import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("GUDANGKU_DB", "/tmp/gudangku.db")
@@ -19,6 +21,7 @@ ENABLE_DEMO_MODE = os.environ.get("ENABLE_DEMO_MODE", "1").strip().lower() in (
     "on",
 )
 SESSION_TTL_HOURS = int(os.environ.get("SESSION_TTL_HOURS", "24"))
+SESSION_SECRET = os.environ.get("SESSION_SECRET", "gudangku-serverless-hmac-key-v3")
 PBKDF2_ITERATIONS = 100_000
 
 DEFAULT_KATEGORI = ["Bahan Baku", "Produk Jadi", "Kemasan"]
@@ -26,7 +29,7 @@ DEFAULT_SATUAN = ["Pcs", "Kg", "Dus"]
 DEMO_USERNAMES = ("nadia",)
 USERNAME_RE = re.compile(r"^[a-zA-Z0-9_-]{3,32}$")
 
-DB_LOCK = threading.Lock()
+DB_LOCK = threading.RLock()
 
 
 def utc_now_iso():
@@ -152,14 +155,71 @@ def user_to_public(conn, user_row):
     }
 
 
+def _b64url_encode(raw_bytes):
+    return base64.urlsafe_b64encode(raw_bytes).decode("ascii").rstrip("=")
+
+
+def _b64url_decode(teks):
+    pad = "=" * ((4 - len(teks) % 4) % 4)
+    return base64.urlsafe_b64decode((teks + pad).encode("ascii"))
+
+
+def _sign_payload(payload_b64):
+    sig = hmac.new(
+        SESSION_SECRET.encode("utf-8"),
+        payload_b64.encode("ascii"),
+        hashlib.sha256,
+    ).digest()
+    return _b64url_encode(sig)
+
+
+def verify_signed_token(token):
+    """Memverifikasi stateless HMAC-SHA256 token dan mengembalikan dict payload atau None."""
+    if not token or "." not in token:
+        return None
+    parts = token.split(".")
+    if len(parts) != 2:
+        return None
+    payload_b64, sig_b64 = parts
+    expected_sig = _sign_payload(payload_b64)
+    if not hmac.compare_digest(sig_b64, expected_sig):
+        return None
+    try:
+        payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if int(payload.get("exp", 0)) <= int(time.time()):
+        return None
+    if not str(payload.get("u", "")).strip():
+        return None
+    return payload
+
+
 def create_session(conn, user_id):
+    """Menerbitkan stateless HMAC-SHA256 token (valid di semua instance serverless Vercel)."""
+    user_row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat(timespec="seconds")
+    exp_ts = int(time.time()) + SESSION_TTL_HOURS * 3600
     expires_iso = (now + timedelta(hours=SESSION_TTL_HOURS)).isoformat(timespec="seconds")
-    token = secrets.token_urlsafe(32)
+
+    settings = get_settings_for_user(conn, user_row)
+    payload = {
+        "u": user_row["username"],
+        "n": settings["namaPengguna"],
+        "e": settings["namaUsaha"],
+        "exp": exp_ts,
+    }
+    payload_b64 = _b64url_encode(
+        json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    )
+    token = f"{payload_b64}.{_sign_payload(payload_b64)}"
+
     conn.execute("DELETE FROM sessions WHERE expires_at <= ?", (now_iso,))
     conn.execute(
-        "INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
+        "INSERT OR REPLACE INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
         (token, user_id, expires_iso, now_iso),
     )
     return token, expires_iso
@@ -343,17 +403,54 @@ class InventarisHandler(BaseHTTPRequestHandler):
         token = self._ambil_bearer_token()
         if not token:
             return None, None
-        now_iso = utc_now_iso()
-        row = conn.execute(
-            """
-            SELECT u.* FROM sessions s
-            JOIN users u ON u.id = s.user_id
-            WHERE s.token = ? AND s.expires_at > ?
-            """,
-            (token, now_iso),
-        ).fetchone()
-        if not row:
+
+        payload = verify_signed_token(token)
+        if not payload:
             return None, None
+
+        username = str(payload["u"]).strip().lower()
+        row = conn.execute(
+            "SELECT * FROM users WHERE LOWER(username) = ?",
+            (username,),
+        ).fetchone()
+
+        # Jika request mendarat di container serverless baru yang belum punya baris user baru tsb,
+        # otomatis sinkronkan baris user + settings default dari payload token yang sudah terverifikasi HMAC.
+        if not row:
+            nama_lengkap = str(payload.get("n") or username).strip()
+            nama_usaha = str(payload.get("e") or f"UMKM {nama_lengkap}").strip()
+            now_iso = utc_now_iso()
+            salt, placeholder_hash = make_password_hash(secrets.token_hex(24))
+            with DB_LOCK:
+                row = conn.execute(
+                    "SELECT * FROM users WHERE LOWER(username) = ?",
+                    (username,),
+                ).fetchone()
+                if not row:
+                    cur = conn.execute(
+                        """
+                        INSERT INTO users (username, password_hash, password_salt, nama_lengkap, nama_usaha, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        """,
+                        (username, placeholder_hash, salt, nama_lengkap, nama_usaha, now_iso),
+                    )
+                    user_id = cur.lastrowid
+                    conn.execute(
+                        """
+                        INSERT INTO settings (user_id, nama_pengguna, nama_usaha, batas_menipis, batas_aman, kategori_list, satuan_list)
+                        VALUES (?, ?, ?, 5, 10, ?, ?)
+                        """,
+                        (
+                            user_id,
+                            nama_lengkap,
+                            nama_usaha,
+                            json.dumps(DEFAULT_KATEGORI, ensure_ascii=False),
+                            json.dumps(DEFAULT_SATUAN, ensure_ascii=False),
+                        ),
+                    )
+                    conn.commit()
+                    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+
         return token, row
 
     def _require_auth(self, conn):
